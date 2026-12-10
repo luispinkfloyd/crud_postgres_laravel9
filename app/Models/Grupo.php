@@ -12,6 +12,7 @@ class Grupo extends Model
     public $timestamps = true;
 
     protected $fillable = [
-         'nombre'
+         'nombre',
+         'estado'
     ];
 }

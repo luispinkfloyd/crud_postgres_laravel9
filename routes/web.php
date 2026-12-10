@@ -39,6 +39,7 @@ Route::get('/exportar_grupos_bases_excel', [App\Http\Controllers\HostRegisterCon
 Route::post('/create_grupo', [App\Http\Controllers\HostRegisterController::class, 'create_grupo'])->name('create_grupo');
 Route::post('/edit_grupo/{id}', [App\Http\Controllers\HostRegisterController::class, 'edit_grupo'])->name('edit_grupo');
 Route::post('/delete_grupo/{id}', [App\Http\Controllers\HostRegisterController::class, 'delete_grupo'])->name('delete_grupo');
+Route::post('/estado_grupo/{id}', [App\Http\Controllers\HostRegisterController::class, 'estado_grupo'])->name('estado_grupo');
 
 //----------------------------- Rutas manejo de registros ---------------------------------------------//
 Route::get('/tabla', [App\Http\Controllers\RegistrosController::class, 'tabla'])->name('tabla');

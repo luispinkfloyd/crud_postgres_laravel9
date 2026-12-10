@@ -56,7 +56,7 @@ class AjaxController extends Controller
 
     public function ajax_grupo(Request $request){
 
-		$grupo = Base::where('grupo',$request->grupo_selected)->orderBy('servidor')->get();
+		$grupo = Base::where('grupo',$request->grupo_selected)->where('activo', true)->orderBy('servidor')->get();
         if(count($grupo) >= 1){
             return $grupo;
         }else{

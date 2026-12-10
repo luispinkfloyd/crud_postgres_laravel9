@@ -21,7 +21,7 @@ class HomeController extends Controller
     {
         $this->session_cache_erase();
 
-		$grupos = Grupo::all();
+		$grupos = Grupo::where('estado', 'A')->get();
 
 		$verificar_vpn = NULL;
 

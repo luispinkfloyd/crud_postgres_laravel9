@@ -196,12 +196,30 @@ class HostRegisterController extends Controller
 
     }
 
+    public function estado_grupo($id, Request $request)
+    {
+        try
+        {
+            $grupo = Grupo::findOrFail($id);
+            $grupo->estado = $request->estado_grupo;
+            $grupo->save();
+
+            return back()->withInput()->with('ok', "El estado del grupo $grupo->nombre se actualizó correctamente");
+        }
+        catch (\Exception $e)
+        {
+            $mensaje_error = $e->getMessage();
+            return back()->withInput()->with('mensaje_error',$mensaje_error);
+        }
+    }
+
     public function delete_grupo($id)
     {
         try
         {
             $grupo = Grupo::findOrFail($id);
             $existen_bases_asociadas = Base::where('grupo', $id)->count();
+
             if ($existen_bases_asociadas > 0) {
                 return back()->withInput()->with('mensaje_error',"No se puede eliminar el grupo porque tiene bases de datos asociadas.");
             }else{

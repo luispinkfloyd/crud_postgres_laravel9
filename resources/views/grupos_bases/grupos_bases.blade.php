@@ -86,7 +86,7 @@
                         </td>
                         <td class="align-middle">
                             @if($dato->grupo_relacion)
-                                {{$dato->grupo_relacion->nombre}}
+                                {{$dato->grupo_relacion->nombre}} @if($dato->grupo_relacion->estado == 'A') <span class="badge bg-success">Activo</span> @else <span class="badge bg-danger">Inactivo</span> @endif
                             @else
                                 <em class="text-muted">Sin grupo</em>
                             @endif
